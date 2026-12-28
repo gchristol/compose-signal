@@ -17,3 +17,8 @@ Local verification on Linux/CPython 3.14 completed 2026-12-28. The CI workflow a
 Build command: `SOURCE_DATE_EPOCH=1798416000 python -m pip wheel --no-cache-dir --no-build-isolation --no-deps --no-index --wheel-dir dist .`
 
 Dependencies: [PyYAML 6.0.5](https://pypi.org/project/PyYAML/6.0.5/) ([upstream release notes](https://github.com/yaml/pyyaml/releases/tag/6.0.5)), and [setuptools 84.2.1](https://pypi.org/project/setuptools/84.2.1/) for building. The lock files list SHA-256 hashes from official PyPI wheel metadata. PyYAML is MIT licensed; not bundled in the wheel. These checks do not establish security certification, general compatibility or a comprehensive vulnerability audit.
+
+## CI configuration regression
+The [first public CI run](https://github.com/gchristol/compose-signal/actions/runs/52261965312) failed before starting jobs because the unquoted pip option `--only-binary=:all:` contained a colon followed by a space in a YAML plain scalar. A parser test reproduced the error; the install command was changed to a folded block scalar. The product source and wheel are unchanged. The additional workflow regression test checks parseability, event scope, read-only permissions, pinned action SHAs, matrix, and locked installation.
+
+After this fix, all 48 tests passed against both the source and the unchanged installed wheel; a fresh build matched the original wheel byte-for-byte. Hosted runner success is pending.

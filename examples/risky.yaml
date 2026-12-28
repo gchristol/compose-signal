@@ -1,0 +1,13 @@
+# SYNTHETIC DIAGNOSTIC FIXTURE ONLY. DO NOT DEPLOY.
+services:
+  database:
+    image: example.invalid/database:latest
+    privileged: true
+    ports: ["15432:5432"]
+    healthcheck: {disable: true}
+  web:
+    image: example.invalid/web:1
+    ports: ["127.0.0.1:15432:80"]
+    volumes: ["/var/run/docker.sock:/var/run/docker.sock:ro"]
+    depends_on:
+      database: {condition: service_healthy}

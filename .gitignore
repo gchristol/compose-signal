@@ -1,0 +1,11 @@
+.venv/
+.venv-smoke/
+.stage/
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.release-check/
+*.log
+.DS_Store

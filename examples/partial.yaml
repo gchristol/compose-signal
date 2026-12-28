@@ -1,0 +1,6 @@
+# SYNTHETIC DIAGNOSTIC FIXTURE. No referenced file will be opened.
+include: [not-read.yaml]
+services:
+  web:
+    image: "example.invalid/web:${APP_VERSION:-1}"
+    ports: ["${HOST_PORT}:80"]

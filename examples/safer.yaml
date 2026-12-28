@@ -1,0 +1,8 @@
+# SYNTHETIC DIAGNOSTIC FIXTURE ONLY. NOT A DEPLOYABLE IMAGE.
+services:
+  web:
+    image: example.invalid/web:1.2.3
+    ports: ["127.0.0.1:8080:80"]
+    privileged: false
+    healthcheck:
+      test: ["CMD", "/usr/local/bin/check-ready"]

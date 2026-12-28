@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools==84.2.1"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "compose-signal"
+version = "0.1.0"
+description = "Privacy-first static readiness and security diagnostics for explicit Docker Compose YAML"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+license-files = ["LICENSE"]
+dependencies = ["PyYAML==6.0.5"]
+keywords = ["docker", "docker-compose", "devops", "static-analysis", "privacy", "preflight"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Topic :: Software Development :: Quality Assurance",
+]
+
+[project.urls]
+Repository = "https://github.com/gchristol/compose-signal"
+Issues = "https://github.com/gchristol/compose-signal/issues"
+
+[project.scripts]
+compose-signal = "compose_signal.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
